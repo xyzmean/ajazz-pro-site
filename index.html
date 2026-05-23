@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajazz Pro — Альтернативный драйвер для клавиатур Ajazz</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Универсальный open-source драйвер для клавиатур Ajazz. Тонкая настройка Rapid Trigger, поклавишная подсветка, стриминг GIF/экрана и легкий фоновый сервис на Rust.">
+  <meta name="keywords" content="ajazz, ajazz pro, driver, ak980 max, ak820 pro, rapid trigger, rgb, tauri, rust, open-source">
+  <meta name="author" content="xyzmean">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xyzmean.github.io/ajazz-pro-site/">
+  <meta property="og:title" content="Ajazz Pro — Альтернативный драйвер для клавиатур Ajazz">
+  <meta property="og:description" content="Универсальный open-source драйвер для клавиатур Ajazz. Тонкая настройка Rapid Trigger, поклавишная подсветка, стриминг GIF/экрана и легкий фоновый сервис на Rust.">
+  <meta property="og:image" content="og.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://xyzmean.github.io/ajazz-pro-site/">
+  <meta property="twitter:title" content="Ajazz Pro — Альтернативный драйвер для клавиатур Ajazz">
+  <meta property="twitter:description" content="Универсальный open-source драйвер для клавиатур Ajazz. Тонкая настройка Rapid Trigger, поклавишная подсветка, стриминг GIF/экрана и легкий фоновый сервис на Rust.">
+  <meta property="twitter:image" content="og.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|jetbrains-mono:400,500,600" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cpolygon%20points='50,15%2085,85%2015,85'%20fill='none'%20stroke='%2300e5ff'%20stroke-width='8'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,18 82,82 18,82" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+          <circle cx="50" cy="55" r="10" fill="currentColor" class="logo-dot"/>
+        </svg>
+        <span class="logo-text">AJAZZ<span>PRO</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#architecture">Архитектура</a>
+        <a href="#gallery">Демо</a>
+        <a href="#compatibility">Совместимость</a>
+        <a href="#install">Установка</a>
+        <a href="https://github.com/xyzmean/ajazz-pro" target="_blank" rel="noopener" class="nav-gh-link">
+          <svg class="icon-gh" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.18-1.305.262-1.602-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="grid-overlay"></div>
+    <div class="glow-sphere-1"></div>
+    <div class="glow-sphere-2"></div>
+    
+    <div class="hero-container">
+      <div class="hero-badge">OPEN SOURCE DRIVER</div>
+      <h1 class="hero-title">Клавиатура Ajazz. <br><span class="neon-text">Какая должна быть.</span></h1>
+      <p class="hero-subtitle">
+        Легковесный, надежный и невероятно быстрый драйвер на Rust и Vue 3. <br>
+        Забудьте про тяжелый китайский софт — настраивайте поклавишную подсветку, магнитные датчики, макросы и стриминг экрана на лету.
+      </p>
+      
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary" id="downloadBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-text">Скачать для Windows</span>
+          <span class="btn-subtext" id="downloadSubtext">Загрузка версии...</span>
+        </a>
+        <a href="https://github.com/xyzmean/ajazz-pro" target="_blank" rel="noopener" class="btn btn-secondary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          Исходный код
+        </a>
+      </div>
+
+      <div class="hero-meta-links">
+        <span class="no-track">🛡️ Zero Telemetry. 100% Локально</span>
+        <span class="divider">•</span>
+        <a href="#install" class="meta-link">Как запустить в первый раз?</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Key Features -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Создан для максимального контроля</h2>
+        <p class="section-subtitle">Каждая строчка кода написана с упором на производительность, низкие задержки и чистоту архитектуры.</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-10h-9l1-8z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Rapid Trigger & RT</h3>
+          <p class="feature-card-text">
+            Поклавишная аппаратная калибровка магнитных переключателей Hall Effect с шагом до 0.1 мм. Мгновенный сброс и срабатывание прямо в кремнии.
+          </p>
+          <div class="feature-glow"></div>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Стриминг GIF и экрана</h3>
+          <p class="feature-card-text">
+            Оптимизированный движок трансляции изображения вашего экрана или анимаций на TFT-экран клавиатуры с высокой герцовкой и низким CPU оверхедом.
+          </p>
+          <div class="feature-glow"></div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Легковесная служба фона</h3>
+          <p class="feature-card-text">
+            Служба написана на Rust и работает в фоне, потребляя менее 15 МБ оперативной памяти. Все настройки сохраняются напрямую в чип клавиатуры.
+          </p>
+          <div class="feature-glow"></div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Hardware SOCD / Snap Tap</h3>
+          <p class="feature-card-text">
+            Современные алгоритмы обработки одновременного нажатия противоположных клавиш движения. Идеальный стрейф в шутерах без задержек.
+          </p>
+          <div class="feature-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Architecture Diagram -->
+  <section id="architecture" class="architecture-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Как это работает?</h2>
+        <p class="section-subtitle">Чистая трехзвенная архитектура без лишних прослоек и облачных трекеров.</p>
+      </div>
+
+      <div class="architecture-box">
+        <svg class="architecture-svg" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Definitions for gradients -->
+          <defs>
+            <linearGradient id="cyan-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#00a8cc" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="purple-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7000ff" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#b800ff" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="neon-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00e5ff" />
+              <stop offset="50%" stop-color="#9d00ff" />
+              <stop offset="100%" stop-color="#00e5ff" />
+            </linearGradient>
+          </defs>
+
+          <!-- Component Blocks -->
+          <!-- 1. Frontend UI -->
+          <g class="arch-node" transform="translate(40, 90)">
+            <rect width="200" height="110" rx="12" fill="#16181d" stroke="#00e5ff" stroke-width="1.5" class="node-rect"/>
+            <text x="100" y="35" fill="#f2f4f7" font-family="'Outfit', sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Frontend UI</text>
+            <text x="100" y="58" fill="#00e5ff" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="medium" text-anchor="middle">Vue 3 + Vite</text>
+            <text x="100" y="80" fill="#b7bcc4" font-family="'Outfit', sans-serif" font-size="11" text-anchor="middle">Панель управления & Карта</text>
+          </g>
+
+          <!-- Connection UI <-> Core (WebSockets) -->
+          <path d="M240 145 H360" fill="none" stroke="url(#neon-stroke)" stroke-width="2" class="connecting-line pulse-line"/>
+          <!-- Arrowheads -->
+          <polygon points="355,141 365,145 355,149" fill="#9d00ff"/>
+          <polygon points="245,141 235,145 245,149" fill="#00e5ff"/>
+          <text x="300" y="130" fill="#b7bcc4" font-family="'Outfit', sans-serif" font-size="11" text-anchor="middle">WebSockets (IPC)</text>
+          <text x="300" y="175" fill="#6a7280" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle">Localhost & Auth Secret</text>
+
+          <!-- 2. Core Service -->
+          <g class="arch-node" transform="translate(360, 90)">
+            <rect width="200" height="110" rx="12" fill="#16181d" stroke="#9d00ff" stroke-width="1.5" class="node-rect"/>
+            <text x="100" y="35" fill="#f2f4f7" font-family="'Outfit', sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Background Core</text>
+            <text x="100" y="58" fill="#9d00ff" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="medium" text-anchor="middle">Rust + Tauri Core</text>
+            <text x="100" y="80" fill="#b7bcc4" font-family="'Outfit', sans-serif" font-size="11" text-anchor="middle">HID API / Демон службы</text>
+          </g>
+
+          <!-- Connection Core <-> Keyboard (USB / Raw HID) -->
+          <path d="M560 145 H680" fill="none" stroke="url(#neon-stroke)" stroke-width="2" class="connecting-line pulse-line-rev"/>
+          <!-- Arrowheads -->
+          <polygon points="675,141 685,145 675,149" fill="#00e5ff"/>
+          <polygon points="565,141 555,145 565,149" fill="#9d00ff"/>
+          <text x="620" y="130" fill="#b7bcc4" font-family="'Outfit', sans-serif" font-size="11" text-anchor="middle">USB HID Transport</text>
+          <text x="620" y="175" fill="#6a7280" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle">Bulk read/write cmd 23/39</text>
+
+          <!-- 3. Keyboard Hardware -->
+          <g class="arch-node" transform="translate(680, 90)">
+            <rect width="200" height="110" rx="12" fill="#16181d" stroke="#00e5ff" stroke-width="1.5" class="node-rect"/>
+            <text x="100" y="35" fill="#f2f4f7" font-family="'Outfit', sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Ajazz Device</text>
+            <text x="100" y="58" fill="#00e5ff" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="medium" text-anchor="middle">MCU Controller</text>
+            <text x="100" y="80" fill="#b7bcc4" font-family="'Outfit', sans-serif" font-size="11" text-anchor="middle">Свичи, Подсветка, TFT</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive GIF Media Gallery -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Живая демонстрация возможностей</h2>
+        <p class="section-subtitle">Посмотрите, как работает альтернативный драйвер в реальном времени.</p>
+      </div>
+
+      <div class="gallery-container">
+        <!-- Sidebar Navigation Tabs -->
+        <div class="gallery-tabs">
+          <button class="gallery-tab active" data-target="mirror">
+            <span class="tab-number">01</span>
+            <div class="tab-meta">
+              <span class="tab-title">Стриминг экрана</span>
+              <span class="tab-desc">Трансляция пикселей на TFT-экран</span>
+            </div>
+          </button>
+          <button class="gallery-tab" data-target="rt">
+            <span class="tab-number">02</span>
+            <div class="tab-meta">
+              <span class="tab-title">Настройка Rapid Trigger</span>
+              <span class="tab-desc">Тончайшее миллиметровое управление</span>
+            </div>
+          </button>
+          <button class="gallery-tab" data-target="calibration">
+            <span class="tab-number">03</span>
+            <div class="tab-meta">
+              <span class="tab-title">Интерактивная калибровка</span>
+              <span class="tab-desc">Калибровка датчиков с фидбеком</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Dynamic Content Display Frame -->
+        <div class="gallery-view">
+          <div class="hardware-frame">
+            <div class="frame-top-bar">
+              <div class="frame-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="frame-address">ajazz-pro://dashboard/streaming</div>
+            </div>
+            
+            <div class="gallery-slides">
+              <!-- Slide 1: Mirror -->
+              <div class="gallery-slide active" id="slide-mirror">
+                <img src="22bb4f05ac18c38f7db8cecccb826698.gif" alt="Трансляция экрана на TFT-дисплей" class="gallery-img">
+              </div>
+              <!-- Slide 2: Rapid Trigger -->
+              <div class="gallery-slide" id="slide-rt">
+                <img src="9fb125f1fedc8cc62ab5b20699ebd87d.gif" alt="Тонкая миллиметровая калибровка магнитных переключателей" class="gallery-img">
+              </div>
+              <!-- Slide 3: Calibration -->
+              <div class="gallery-slide" id="slide-calibration">
+                <img src="q34b47lkse361.gif" alt="Интерактивное калибровочное меню с обратной связью" class="gallery-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keyboard Models Grid & Compatibility -->
+  <section id="compatibility" class="compatibility-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Совместимые устройства</h2>
+        <p class="section-subtitle">База моделей генерируется напрямую из конфигурационного файла ядра драйвера.</p>
+      </div>
+
+      <!-- Live Search & Filtering -->
+      <div class="compatibility-controls">
+        <div class="search-box-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="modelSearch" class="search-input" placeholder="Поиск клавиатуры по названию, VID, PID...">
+        </div>
+        
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all">Все модели</button>
+          <button class="chip" data-filter="980">Семейство AK980</button>
+          <button class="chip" data-filter="820">Семейство AK820</button>
+          <button class="chip" data-filter="680">Семейство AK680</button>
+          <button class="chip" data-filter="other">Другие</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Grid Wrapper -->
+      <div class="models-loading" id="modelsLoading">
+        <span class="spinner"></span>
+        Загрузка базы клавиатур...
+      </div>
+      
+      <div class="models-grid hidden" id="modelsGrid">
+        <!-- JS inserts items dynamically here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Step by Step Install & Troubleshoot -->
+  <section id="install" class="install-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Руководство по запуску</h2>
+        <p class="section-subtitle">Всё, что вам нужно знать для правильной настройки клавиатуры за 2 минуты.</p>
+      </div>
+
+      <div class="install-grid">
+        <div class="install-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3 class="step-title">Скачайте и разблокируйте</h3>
+            <p class="step-text">
+              Загрузите последний установщик кнопкой выше. Так как бинарный файл не имеет платной цифровой подписи Майкрософт, при запуске Windows SmartScreen покажет предупреждение. Нажмите <strong>«Подробнее» (More info)</strong>, затем <strong>«Выполнить в любом случае» (Run anyway)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3 class="step-title">Подключение только по кабелю</h3>
+            <p class="step-text">
+              Важно! Для калибровки магнитных клавиш, изменения зон срабатывания (Rapid Trigger) и заливки файлов на экран необходимо подключить клавиатуру <strong>строго по кабелю USB</strong>. По радиоканалу 2.4G и Bluetooth аппаратные протоколы Ajazz блокируют массовую запись настроек в память.
+            </p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3 class="step-title">Легковесная фоновая служба</h3>
+            <p class="step-text">
+              Драйвер работает как системная служба, которая автоматически запускается вместе с системой и висит в трее. Она следит за горячими клавишами, макросами и трансляцией картинок на экран, потребляя минимум ресурсов и не задействуя тяжелые веб-движки.
+            </p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3 class="step-title">Troubleshooting (Решение проблем)</h3>
+            <p class="step-text">
+              Если клавиши залипают, перестают реагировать или магнитные оси ведут себя некорректно — воспользуйтесь вкладкой <strong>«Калибровка»</strong> в приложении. Нажмите «Начать калибровку», зажмите все клавиши до упора на 5 секунд и отпустите. Драйвер восстановит нулевой уровень АЦП в памяти MCU.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,18 82,82 18,82" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+          </svg>
+          <span>AJAZZ PRO</span>
+        </div>
+        <p class="footer-desc">Альтернативный высокопроизводительный драйвер для геймеров и разработчиков. 100% бесплатно и независимо от серверов.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 class="footer-title">Ресурсы</h4>
+        <div class="footer-links">
+          <a href="https://github.com/xyzmean/ajazz-pro" target="_blank" rel="noopener">Репозиторий GitHub</a>
+          <a href="https://github.com/xyzmean/ajazz-pro/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          <a href="https://github.com/xyzmean/ajazz-pro/blob/main/LICENSE" target="_blank" rel="noopener">Лицензия MIT</a>
+        </div>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 class="footer-title">Разработка</h4>
+        <div class="footer-links">
+          <a href="https://github.com/xyzmean/ajazz-tauri" target="_blank" rel="noopener">Ajazz Tauri</a>
+          <a href="https://github.com/xyzmean/ajazz-driver-reverse" target="_blank" rel="noopener">Исследование протоколов</a>
+          <a href="https://github.com/xyzmean/ajazz-pro/blob/main/backport.md" target="_blank" rel="noopener">План переноса фич</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p class="copyright">&copy; 2026 xyzmean. Код лицензирован под MIT.</p>
+        <p class="tracker-badge">🔒 0 куки • 0 трекеров • Только чистая статика</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Logic -->
+  <script src="app.js" defer></script>
+</body>
+</html>
